@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Try-On - Fitting Baju Realtime</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- MediaPipe Pose & Camera Utils -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header>
+        <h1>Virtual Try-On Room</h1>
+        <p>Pilih pakaian dan lihat tampilannya secara real-time di tubuh Anda.</p>
+    </header>
+
+    <main class="container">
+        <!-- Area Video & Canvas Fitting -->
+        <div class="stage">
+            <video id="input_video" autoplay playsinline></video>
+            <canvas id="output_canvas"></canvas>
+            <div id="loading" class="loading-overlay">Memuat AI Camera...</div>
+        </div>
+
+        <!-- Sidebar / Katalog Pakaian -->
+        <aside class="catalog">
+            <h2>Katalog Pakaian</h2>
+            <div class="clothes-list">
+                <button class="shirt-option active" data-src="assets/shirt1.png">
+                    <div class="color-preview" style="background: #e74c3c;"></div>
+                    <span>Kaos Merah</span>
+                </button>
+                <button class="shirt-option" data-src="assets/shirt2.png">
+                    <div class="color-preview" style="background: #3498db;"></div>
+                    <span>Kaos Biru</span>
+                </button>
+                <button class="shirt-option" data-src="assets/shirt3.png">
+                    <div class="color-preview" style="background: #2ecc71;"></div>
+                    <span>Kaos Hijau</span>
+                </button>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
