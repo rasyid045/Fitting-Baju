@@ -6,15 +6,15 @@ const loadingText = document.getElementById('loading');
 // Tombol katalog
 const shirtOptions = document.querySelectorAll('.shirt-option');
 let currentShirtImg = new Image();
-currentShirtImg.src = 'https://i.imgur.com/vHqQpZ6.png'; // Placeholder kaos merah
+currentShirtImg.src = 'https://raw.githubusercontent.com/google/mediapipe/master/mediapipe/examples/desktop/pose_tracking/pose_tracking_cpu.png'; 
 
 // Handler ganti baju
 shirtOptions.forEach(btn => {
     btn.addEventListener('click', () => {
         shirtOptions.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        // Di sini nantinya ganti source gambar baju
-        // currentShirtImg.src = btn.dataset.src;
+        // Di sini ganti source gambar baju
+        currentShirtImg.src = btn.dataset.src;
     });
 });
 
@@ -57,7 +57,7 @@ function onResults(results) {
 
         // Gambar Baju (Overlay)
         const drawX = centerX - (shirtWidth / 2);
-        const drawY = centerY - (shirtHeight / 0.55); // Atur offset agar pas di leher
+        const drawY = (leftShoulder.y * canvasElement.height) - (shirtHeight * 0.1); 
 
         canvasCtx.drawImage(currentShirtImg, drawX, drawY, shirtWidth, shirtHeight);
     }
